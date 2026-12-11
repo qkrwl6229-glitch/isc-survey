@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뿌리산업 청년 유입 콘텐츠 교육현장 활용 의견조사</title>
+<meta name="description" content="뿌리산업 인적자원개발위원회(뿌리ISC) 교사 대상 콘텐츠 활용 의견조사">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#1f3a5f; --navy-2:#2c5282; --navy-soft:#e8eef6;
+    --bg:#f3f5f8; --card:#fff; --line:#d5dce5; --ink:#1d1d1f; --muted:#6b7280;
+    --red:#c0392b; --red-soft:#fdf1ef; --yellow:#fff7e0; --yellow-line:#e9c46a;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.6;word-break:keep-all}
+  a{color:var(--navy-2)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:760px;margin:0 auto;padding:10px 16px}
+  .brand{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  .brand b{color:var(--navy)}
+  .progress{height:6px;background:var(--navy-soft);border-radius:99px;margin-top:8px;overflow:hidden}
+  .progress>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .3s}
+  .steplabel{font-size:12px;color:var(--muted);margin-top:4px}
+
+  /* hero */
+  .hero{padding:28px 0 8px}
+  .eyebrow{font-size:13px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:6px}
+  h1{font-size:clamp(24px,5.6vw,32px);line-height:1.3;color:var(--navy);margin:16px 0 6px;font-weight:800;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:14px}
+  .sub b{color:var(--navy)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0}
+  .letter{font-size:15px}
+  .letter p{margin:0 0 10px}
+  .letter p:last-child{margin:0}
+  .notice{border-left:4px solid var(--red);background:var(--red-soft);padding:10px 14px;border-radius:8px;font-weight:700;font-size:14.5px;margin:14px 0}
+
+  .contents{display:grid;gap:10px}
+  .citem{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  .citem .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:#fff;background:var(--navy);border-radius:6px;padding:2px 8px;margin-top:2px}
+  .citem .t{font-weight:700;font-size:15px}
+  .citem .d{font-size:14px;color:#444}
+  .citem .go{flex:0 0 auto;margin-left:auto;align-self:center;font-size:14px;font-weight:700;text-decoration:none;
+    border:1.5px solid var(--navy);color:var(--navy);border-radius:8px;padding:6px 12px;white-space:nowrap}
+  .citem .go.off{border-color:var(--line);color:var(--muted);pointer-events:none}
+  @media(max-width:560px){.citem{flex-wrap:wrap}.citem>div{flex:1 1 calc(100% - 64px)}.citem .go{margin-left:auto;align-self:flex-end}}
+  .contact{font-size:13px;color:var(--muted);margin-top:14px;border-top:1px solid #e6eaf0;padding-top:10px}
+  .contact .crow{padding:1px 0}
+
+  /* section */
+  .part{background:var(--navy);color:#fff;border-radius:10px;padding:11px 16px;font-weight:700;font-size:16px;margin:22px 0 6px}
+  .part small{display:block;font-weight:400;opacity:.85;font-size:13px}
+
+  /* question */
+  .q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin:12px 0;scroll-margin-top:90px}
+  .q.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .qt{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:16px;line-height:1.5}
+  .qn{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--navy);background:var(--navy-soft);border-radius:6px;padding:1px 7px}
+  .meta{margin:6px 0 12px}
+  .pill{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 9px;margin-right:4px}
+  .pill.req{color:var(--red);border-color:#e8b4ad}
+  .hint{font-size:14px;color:var(--muted);margin:-4px 0 10px}
+  .errmsg{display:none;color:var(--red);font-size:14px;font-weight:600;margin-top:10px}
+  .q.err .errmsg{display:block}
+
+  .opts{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:640px){.opts.two{grid-template-columns:1fr 1fr}}
+  .opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 13px;font-size:15px;border:1.5px solid var(--line);
+    border-radius:10px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;user-select:none}
+  .opt:hover{border-color:#9fb0c6}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .mark{flex:0 0 auto;width:18px;height:18px;border:2px solid #8a94a3;display:inline-flex;align-items:center;justify-content:center;background:#fff}
+  .mark.r{border-radius:50%}
+  .mark.c{border-radius:5px}
+  .opt.on{border-color:var(--navy);background:var(--navy-soft)}
+  .opt.on .mark{border-color:var(--navy);background:var(--navy)}
+  .opt.on .mark.r::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+  .opt.on .mark.c::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .opt .lbl{flex:1}
+  .opt .route{font-size:12px;font-weight:700;color:var(--navy-2);white-space:nowrap}
+  .other{margin-top:8px}
+  input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;color:var(--ink)}
+  input[type=text]:focus,input[type=tel]:focus,input[type=email]:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,58,95,.12)}
+  textarea{min-height:110px;resize:vertical}
+
+  /* scale */
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:100%;background:#fff}
+  .scale .opt{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:6px 2px;min-height:42px;font-size:12px;line-height:1.3;
+    border:0;border-left:1px solid var(--line);border-radius:0;color:#555}
+  .scale .opt:first-child{border-left:0}
+  .scale .opt:hover{background:#f6f8fb}
+  .scale .opt .mark{display:none}
+  .scale .num{font-size:14px;font-weight:600;color:#333}
+  .scale .opt.on{background:var(--navy);color:#fff}
+  .scale .opt.on .num{color:#fff}
+  .scale.labeled .opt{min-height:52px}
+
+  /* grid */
+  .grow{border-top:1px solid #e6eaf0;padding:12px 0 2px}
+  .grow:first-of-type{border-top:0;padding-top:4px}
+  .grow .rl{font-weight:600;font-size:15px;margin-bottom:7px}
+  .grow.miss .rl{color:var(--red)}
+  .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:5px 2px 0}
+
+  .infobox{border:1.5px dashed var(--navy);background:#f7f9fc;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;margin:0 0 12px}
+  .infobox b{color:var(--navy)}
+  .mail{margin-top:8px}
+  .upl{margin-top:10px}
+  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px dashed #9fb0c6;border-radius:10px;
+    background:#f7f9fc;padding:16px 12px;cursor:pointer;text-align:center}
+  .drop:hover{border-color:var(--navy)}
+  .drop input{position:absolute;opacity:0;width:1px;height:1px}
+  .drop b{color:var(--navy);font-size:15px}
+  .drop small{color:var(--muted);font-size:12.5px}
+  .flist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .flist li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff;font-size:14px}
+  .flist img{width:40px;height:40px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:#eef1f5}
+  .flist .fi{width:40px;height:40px;border-radius:6px;flex:0 0 auto;background:var(--navy-soft);color:var(--navy);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .flist .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .flist .fs{color:var(--muted);font-size:12px;white-space:nowrap}
+  .flist .rm{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}
+  .fmsg{font-size:13px;color:var(--red);margin-top:6px}
+  .later{margin-top:10px}
+  .consent{background:#f7f9fc}
+  .clist{margin:10px 0 12px;padding-left:18px;font-size:14px;color:#333;line-height:1.6}
+  .clist b{color:var(--navy);margin-right:6px}
+  .sub2{border-bottom:2px solid var(--navy);color:var(--navy);font-weight:800;font-size:16px;padding:4px 0;margin:20px 0 6px}
+
+  /* nav */
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .nav-in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+  .btn{font:inherit;font-size:15px;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1.5px solid var(--navy);min-height:46px}
+  .btn.primary{background:var(--navy);color:#fff;flex:1}
+  .btn.primary:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:#fff;color:var(--navy)}
+  .hidden{display:none!important}
+
+  /* done */
+  .done{text-align:center;padding:30px 20px}
+  .done .big{font-size:22px;font-weight:800;color:var(--navy);margin:8px 0}
+  .ask{border:2px solid var(--navy);border-radius:var(--radius);overflow:hidden;margin-top:18px;text-align:left}
+  .ask h3{margin:0;background:var(--navy);color:#fff;font-size:16px;padding:11px 16px}
+  .ask .in{padding:16px;font-size:15px}
+  .sendbox{background:var(--yellow);border:1px solid var(--yellow-line);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}
+  .crow{display:flex;flex-wrap:wrap;gap:2px 10px;padding:3px 0}
+  .crow b{min-width:44px}
+  .crow a{text-decoration:none;color:var(--navy-2)}
+  .crow .ph{color:#444}
+  @media(min-width:720px){
+    .grow{display:grid;grid-template-columns:1fr 380px;grid-template-areas:"rl sc" ". en";column-gap:20px;align-items:center}
+    .grow .rl{grid-area:rl;margin:0}
+    .grow .scale{grid-area:sc;width:100%}
+    .grow .ends{grid-area:en}
+  }
+  .testnote{margin-top:16px;font-size:13px;color:var(--red)}
+  .resume{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span><b>뿌리ISC</b> 교사 대상 의견조사</span><span id="stepCount"></span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="steplabel" id="stepLabel"></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <button class="btn ghost hidden" id="prevBtn" type="button">이전</button>
+    <button class="btn primary" id="nextBtn" type="button">설문 시작하기</button>
+  </div>
+</nav>
+
+<script>
+/* ===================================================================
+   설정: 여기만 고치면 됩니다
+   =================================================================== */
+const CONFIG = {
+  // 구글 Apps Script 웹앱 주소(배포 후 받은 URL). 비워 두면 '테스트 모드'로 응답이 저장되지 않습니다.
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyPm9_mK1pAOlrxvGAUPbRfx3XaZymI_dUzOFTk4mtQ195m31fSOwjFTWxoTODMJ_fk3A/exec",
+  VERSION: "1안",
+  // 콘텐츠 링크: url을 채우면 '보기' 버튼이 켜집니다.
+  CONTENTS: [
+    {tag:"웹툰", name:"뿌리툰 1화 《성검의 비밀》", desc:"판타지 모험 이야기 속에서 뿌리공정 전체를 소개하는 인스타툰", url:""},
+    {tag:"웹툰", name:"뿌리툰 2화 「금형이 없는 세계」", desc:"금형 기술이 없는 장인들의 도시를 통해 금형이 왜 필요한지 보여 주는 인스타툰", url:""},
+    {tag:"영상", name:"릴스 「만약 뿌리산업이 사라진다면?」", desc:"6대 뿌리공정이 사라지면 일상이 어떻게 되는지 보여 주는 약 75초 숏폼 영상", url:""},
+    {tag:"영상", name:"애니메이션 《첫눈》 티저", desc:"두 대학생이 졸업작품으로 사출금형을 설계·제작하는 청춘 애니메이션의 1분 티저. 본편은 약 9분 분량이라 티저로 먼저 소개드립니다.", url:""},
+    {tag:"가이드", name:"직무가이드라인(금형 분야)", desc:"금형 분야의 대표 직무와 진로를 정리한 카드뉴스", url:""}
+  ],
+  CONTACTS: [
+    {name:"김재권", email:"dual2@koreamold.com", phone:"010-4351-7223"},
+    {name:"박지환", email:"root@koreamold.com", phone:"010-3027-0726"}
+  ]
+};
+
+/* ===================================================================
+   문항 정의
+   =================================================================== */
+const USE_OPTS = ["신입생 첫 수업이나 오리엔테이션","전공 수업의 도입·보조자료","진로 수업·진로상담",
+  "학과·학교 홍보(입학설명회, 중학교 방문 홍보, 학과 체험 행사)","특성화고·마이스터고 진학 안내(중학교)",
+  "취업·현장실습 전 지도","동아리·창의적 체험활동","학부모 상담·설명회","교실·복도 게시, 학교 홈페이지·SNS 공유",
+  "동료 교사와 공유",{label:"기타",other:true}];
+const CONTENT_ROWS = ["뿌리툰 1화 《성검의 비밀》","뿌리툰 2화 「금형이 없는 세계」","릴스 「만약 뿌리산업이 사라진다면?」","《첫눈》 티저","직무가이드라인(금형 분야)"];
+const Q11_NOW = "예, 지금 여기에 첨부하겠습니다";
+const Q11_LATER = "예, 나중에 이메일이나 문자로 보내겠습니다";
+const HIGH = ["매우 있다","있다","보통이다"];
+
+const SECTIONS = [
+  {id:"p1", title:"PART 1. 응답자 기본사항", qs:[
+    {id:"agree", type:"consent", req:true, title:"개인정보 수집·이용 동의"},
+    {id:"q1", type:"text", req:true, title:"소속 학교(기관)명을 적어 주십시오.", placeholder:"예) ○○공업고등학교"},
+    {id:"q2", type:"radio", req:true, two:true, title:"소속 학교(기관)의 유형은 무엇입니까?",
+      opts:["중학교","특성화고등학교","마이스터고등학교","일반고등학교",{label:"기타",other:true}]},
+    {id:"q3", type:"check", req:true, two:true, title:"담당 학과나 교과를 모두 골라 주십시오.",
+      opts:["금형과","금속가공과(금속과)","기계 계열 학과","기술·가정","진로진학상담",{label:"기타",other:true}]},
+    {id:"name", type:"text", req:true, title:"성함을 적어 주십시오.", placeholder:"예) 홍길동"},
+    {id:"pos", type:"text", req:true, title:"직위(담당 업무)를 적어 주십시오.", placeholder:"예) 교사, 학과장, 진로전담교사, 교무부장"},
+    {id:"phone", type:"text", input:"tel", req:true, title:"휴대전화 번호를 적어 주십시오.", placeholder:"010-0000-0000",
+      check:v=>v.replace(/\D/g,"").length>=9?"":"전화번호를 정확히 적어 주십시오."},
+    {id:"email", type:"text", input:"email", req:true, title:"이메일 주소를 적어 주십시오.", placeholder:"예) teacher@school.kr",
+      check:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())?"":"이메일 주소를 정확히 적어 주십시오."},
+  ]},
+  {id:"p2", title:"PART 2. 콘텐츠 평가", qs:[
+    {id:"q4", type:"grid", req:true, title:"각 콘텐츠를 선생님의 교육활동(수업, 진로상담, 학과 홍보 등)에 활용하기에 얼마나 적합하다고 보십니까?",
+      rows:CONTENT_ROWS, ends:["매우 부적합","매우 적합"]},
+    {id:"q5", type:"grid", req:true, title:"보신 콘텐츠 전체를 기준으로, 항목별로 평가해 주십시오.",
+      rows:["청소년의 흥미를 끌 수 있다","뿌리산업을 이해하는 데 도움이 된다","뿌리산업에 대한 긍정적인 인식을 만드는 데 도움이 된다","대상 연령에 알맞다"],
+      ends:["전혀 그렇지 않다","매우 그렇다"]},
+  ]},
+  {id:"p3", title:"PART 3. 활용 경험과 활용 계획", qs:[
+    {id:"q6", type:"radio", req:true, title:"보내 드린 콘텐츠를 교육활동에 활용해 보셨습니까?",
+      opts:[{label:"활용했다", route:"→ 활용 사례"},
+            {label:"아직 활용하지 않았다", route:"→ 활용 계획"}]},
+  ]},
+  {id:"p3a", title:"PART 3-A. 활용해 보신 선생님", qs:[
+    {id:"q7", type:"check", req:true, title:"활용하신 콘텐츠를 모두 골라 주십시오.",
+      opts:["웹툰(뿌리툰)","영상(릴스, 애니메이션)","직무가이드라인"]},
+    {id:"q8", type:"check", req:true, two:true, title:"어떤 용도로 활용하셨습니까? 모두 골라 주십시오.", opts:USE_OPTS},
+    {id:"q9", type:"check", req:true, two:true, title:"대상 학년을 모두 골라 주십시오.",
+      opts:["중학교 1학년","중학교 2학년","중학교 3학년","고등학교 1학년","고등학교 2학년","고등학교 3학년","학생 대상 아님(교사 공유 등)"]},
+    {id:"q10", type:"textarea", req:true, title:"어떻게 쓰셨고 학생들 반응은 어땠는지 짧게 적어 주십시오.",
+      hint:"한두 줄이면 충분합니다.", placeholder:"예) 기말고사 끝난 뒤 1학년 전공 시간에 2화를 함께 읽음. 금형이 실제로 어디 쓰이는지 질문이 많았음."},
+    {id:"q11", type:"radio", req:true, title:"활용 모습이 담긴 사진이나 수업 자료를 공유해 주실 수 있으신가요?",
+      info:"photo", opts:[Q11_NOW, Q11_LATER, "어렵습니다"]},
+    {id:"q12", type:"scale", req:true, title:"앞으로도 이 콘텐츠를 계속 활용하실 의향이 있으십니까?",
+      opts:["전혀 없다","없다","보통이다","있다","매우 있다"]},
+  ]},
+  {id:"p3b", title:"PART 3-B. 아직 활용하지 않으신 선생님", qs:[
+    {id:"q13", type:"radio", req:true, title:"앞으로 이 콘텐츠를 교육활동에 활용하실 의향이 있으십니까?",
+      opts:["매우 있다","있다","보통이다","없다","전혀 없다"]},
+    {id:"q14", type:"check", req:true, two:true, showIf:a=>HIGH.includes(a.q13), title:"활용하고 싶은 콘텐츠를 모두 골라 주십시오.",
+      opts:["웹툰(뿌리툰)","영상(릴스, 애니메이션)","직무가이드라인","앞으로 나올 다른 뿌리공정 콘텐츠","아직 정하지 못함"]},
+    {id:"q15", type:"check", req:true, two:true, showIf:a=>HIGH.includes(a.q13), title:"어떤 용도로 활용하실 생각입니까? 모두 골라 주십시오.", opts:USE_OPTS},
+    {id:"q16", type:"check", req:true, two:true, showIf:a=>HIGH.includes(a.q13), title:"언제 활용하실 계획입니까?",
+      opts:["이번 학기 중(방학 전)","겨울방학·신입생 오리엔테이션","2027학년도 1학기","2027학년도 2학기","필요할 때마다","아직 정하지 않음"]},
+  ]},
+  {id:"p4", title:"PART 4. 공통 문항", note:"모든 선생님께서 답해 주십시오.", qs:[
+    {id:"q17", type:"check", req:true, two:true, title:"현장에서 이 콘텐츠를 쓰기 어렵게 만드는 점이 있다면 모두 골라 주십시오.",
+      hint:"'특별히 없다'를 고르시면 다른 보기는 자동으로 해제됩니다.",
+      opts:[{label:"특별히 없다",exclusive:true},"콘텐츠 분량(편수)이 적다","다루는 공정·직무가 우리 학과와 맞지 않는다","활용할 시간이나 기회가 없다",
+        "교육과정이나 수업 내용과 연결하기 어렵다","학생 수준·연령과 맞지 않는다","내용이 부정확하거나 깊이가 부족하다",
+        "지금 쓰는 자료로 충분하다","AI로 만든 자료라 쓰기 부담된다","교실에서 재생·게시하기 어렵다",{label:"기타",other:true}]},
+    {id:"q18", type:"check", req:false, two:true, title:"이 콘텐츠를 더 자주 활용하시려면 무엇이 있으면 좋겠습니까? 모두 골라 주십시오.",
+      opts:["더 짧은 영상(1분 안팎의 요약본)","더 긴 영상(《첫눈》 본편 등)","웹툰을 영상으로 만든 버전",
+        "고화질 원본 파일(PPT 삽입·인터넷 없이 상영용)","지금 그대로도 충분하다",{label:"기타",other:true}]},
+    {id:"q19", type:"textarea", req:false, title:"콘텐츠나 이 사업에 대해 하고 싶은 말씀이 있으면 자유롭게 적어 주십시오."},
+  ]},
+];
+
+/* ===================================================================
+   상태
+   =================================================================== */
+const STORE_KEY = "isc_teacher_survey_v2";
+const NUM = {}; (()=>{ let n=0; SECTIONS.forEach(s=>s.qs.forEach(q=>{ if(q.type!=="consent") NUM[q.id]=++n; })); })();
+const colName = q => q.type==="consent" ? q.title : `Q${NUM[q.id]}. ${q.title}`;
+let answers = {};      // q1:"", q2:"중학교", q3:[...], q4:{0:3,...}, other: {q2:"..."}
+let others = {};
+let screen = "intro";  // intro | section id | done
+let history = [];
+let RESP_ID = "";
+
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({answers,others,screen,history})); }catch(e){} }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(STORE_KEY)||"null"); return s; }catch(e){ return null; } }
+function clearStore(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+
+const optLabel = o => typeof o==="string" ? o : o.label;
+const secById = id => SECTIONS.find(s=>s.id===id);
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function path(){
+  const p=["p1","p2","p3"];
+  const a=answers.q6;
+  if(a==="아직 활용하지 않았다") p.push("p3b"); else p.push("p3a");
+  p.push("p4");
+  return p;
+}
+function nextOf(id){
+  if(id==="intro") return "p1";
+  const p=path(); const i=p.indexOf(id);
+  return i<p.length-1 ? p[i+1] : "submit";
+}
+
+/* ===================================================================
+   렌더링
+   =================================================================== */
+const app=document.getElementById("app");
+const nextBtn=document.getElementById("nextBtn");
+const prevBtn=document.getElementById("prevBtn");
+
+function contactsHTML(){ return CONFIG.CONTACTS.map(c=>`<div class="crow"><b>${esc(c.name)}</b><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.phone?`<a class="ph" href="tel:${esc(c.phone.replace(/-/g,""))}">${esc(c.phone)}</a>`:""}</div>`).join(""); }
+
+function renderIntro(){
+  const saved=load();
+  const hasDraft = saved && saved.answers && Object.keys(saved.answers).length>0 && saved.screen!=="done";
+  app.innerHTML = `
+  <section class="hero">
+    <div class="eyebrow">2026년도 뿌리ISC 자율기획사업 「뿌리산업 청년 유입 콘텐츠 개발 및 확산」</div>
+    <h1>뿌리산업 청년 유입 콘텐츠<br>교육현장 활용 의견조사</h1>
+    <div class="sub"><b>뿌리산업 인적자원개발위원회(뿌리ISC)</b> · 응답 시간 약 5분</div>
+  </section>
+  ${hasDraft?`<div class="card resume"><span>작성하시던 응답이 있습니다.</span>
+     <span><button class="btn ghost" type="button" id="resetDraft">처음부터</button>
+     <button class="btn primary" type="button" id="resumeDraft" style="flex:none">이어서 작성</button></span></div>`:""}
+  <div class="card letter">
+    <p>안녕하십니까. 뿌리산업 인적자원개발위원회(뿌리ISC)입니다.</p>
+    <p>저희 위원회는 2026년도 자율기획사업으로, 청소년이 금형·용접·주조 같은 뿌리산업을 친근하게 이해할 수 있도록 웹툰, 영상, 직무가이드라인을 만들었습니다.</p>
+    <p>아래 콘텐츠를 살펴보시거나 수업·진로상담 등에 활용해 보신 뒤 의견을 들려주십시오. 활용하지 않으셨더라도 살펴보신 의견만으로 충분합니다. 응답은 콘텐츠 개선과 사업 결과 정리에만 쓰입니다.</p>
+  </div>
+  <div class="notice">이 설문은 선생님(교사)께 드리는 설문이며, 학생 응답용이 아닙니다.</div>
+  <div class="card">
+    <div style="font-weight:800;color:var(--navy);margin-bottom:10px">콘텐츠 보기</div>
+    <div class="contents">
+      ${CONFIG.CONTENTS.map(c=>`
+        <div class="citem"><span class="tag">${esc(c.tag)}</span>
+          <div><div class="t">${esc(c.name)}</div><div class="d">${esc(c.desc)}</div></div>
+          ${c.url?`<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">보기</a>`:`<span class="go off">준비 중</span>`}
+        </div>`).join("")}
+    </div>
+    <div class="contact"><div style="margin-bottom:4px">문의 · 뿌리ISC</div>${contactsHTML()}</div>
+  </div>`;
+  if(hasDraft){
+    document.getElementById("resumeDraft").onclick=()=>{answers=saved.answers||{};others=saved.others||{};history=saved.history||[];go(saved.screen&&saved.screen!=="intro"?saved.screen:"p1",false);};
+    document.getElementById("resetDraft").onclick=()=>{clearStore();answers={};others={};history=[];renderIntro();};
+  }
+  nextBtn.textContent="설문 시작하기"; prevBtn.classList.add("hidden");
+  setProgress(0);
+}
+
+function optHTML(q,o,i){
+  const label=optLabel(o); const multi=q.type==="check";
+  const sel = multi ? (answers[q.id]||[]).includes(label) : answers[q.id]===label;
+  return `<label class="opt${sel?" on":""}" data-q="${q.id}" data-v="${esc(label)}">
+    <input type="${multi?"checkbox":"radio"}" name="${q.id}" ${sel?"checked":""}>
+    <span class="mark ${multi?"c":"r"}"></span><span class="lbl">${esc(label)}</span>
+    ${o.route?`<span class="route">${esc(o.route)}</span>`:""}
+  </label>`;
+}
+function otherHTML(q){
+  const hasOther=(q.opts||[]).some(o=>o.other);
+  if(!hasOther) return "";
+  const v=answers[q.id]; const on = q.type==="check" ? (v||[]).includes("기타") : v==="기타";
+  return `<div class="other ${on?"":"hidden"}" id="other-${q.id}"><input type="text" placeholder="기타 내용을 적어 주십시오" data-other="${q.id}" value="${esc(others[q.id]||"")}"></div>`;
+}
+function qHTML(q,num){
+  if(q.showIf && !q.showIf(answers)) return "";
+  let body="";
+  if(q.type==="consent") return consentHTML(q);
+  if(q.type==="text") body=`<input type="${q.input||"text"}" ${q.input==="tel"?'inputmode="tel" autocomplete="tel"':q.input==="email"?'inputmode="email" autocomplete="email"':""} data-text="${q.id}" placeholder="${esc(q.placeholder||"")}" value="${esc(answers[q.id]||"")}">`;
+  else if(q.type==="textarea") body=`<textarea data-text="${q.id}" placeholder="${esc(q.placeholder||"")}">${esc(answers[q.id]||"")}</textarea>`;
+  else if(q.type==="radio"||q.type==="check") body=`<div class="opts ${q.two?"two":""}">${q.opts.map((o,i)=>optHTML(q,o,i)).join("")}</div>${otherHTML(q)}`;
+  else if(q.type==="scale") body=`<div class="scale labeled">${q.opts.map((o,i)=>{
+      const sel=answers[q.id]===o; return `<label class="opt${sel?" on":""}" data-q="${q.id}" data-v="${esc(o)}"><input type="radio" name="${q.id}"><span class="mark r"></span><span class="num">${i+1}</span><span>${esc(o)}</span></label>`;}).join("")}</div>`;
+  else if(q.type==="grid"){
+    const g=answers[q.id]||{};
+    body=q.rows.map((r,ri)=>`<div class="grow" data-row="${ri}"><div class="rl">${esc(r)}</div>
+      <div class="scale">${[1,2,3,4,5].map(n=>`<label class="opt${g[ri]===n?" on":""}" data-q="${q.id}" data-row="${ri}" data-v="${n}"><input type="radio" name="${q.id}_${ri}"><span class="mark r"></span><span class="num">${n}</span></label>`).join("")}</div>
+      <div class="ends"><span>1 ${esc(q.ends[0])}</span><span>5 ${esc(q.ends[1])}</span></div></div>`).join("");
+  }
+  const info = q.info==="photo" ? `<div class="infobox">수업 사진, 콘텐츠를 틀어 둔 화면, 수업 PPT, 활동지, 게시물 사진 모두 괜찮습니다. 지금 바로 첨부하셔도 되고, 나중에 이메일이나 문자로 보내 주셔도 됩니다. 학생 얼굴이 드러나지 않는 사진을 권장하며, 얼굴이 나온 사진은 학교가 촬영·활용 동의를 받은 경우에만 보내 주십시오.</div>` : "";
+  const kind = {text:"단답",textarea:"서술",radio:"하나만 선택",scale:"하나만 선택",check:"복수 선택",grid:"항목별 하나씩 선택"}[q.type];
+  return `<div class="q" id="box-${q.id}">
+    <div class="qt"><span class="qn">Q${num}</span><span>${esc(q.title)}</span></div>
+    <div class="meta"><span class="pill">${kind}</span><span class="pill ${q.req?"req":""}">${q.req?"필수":"선택"}</span></div>
+    ${q.hint?`<div class="hint">${esc(q.hint)}</div>`:""}
+    ${info}${body}${q.id==="q11"?q11Extra():""}
+    <div class="errmsg" id="errmsg-${q.id}">${q.type==="grid"?"모든 항목에 답해 주십시오.":"이 문항에 답해 주십시오."}</div>
+  </div>`;
+}
+const MAX_FILES=10, MAX_TOTAL=100*1024*1024, MAX_ONE=30*1024*1024;
+function consentHTML(q){
+  const on=answers[q.id]==="동의";
+  return `<div class="q consent" id="box-${q.id}">
+    <div class="qt"><span>${esc(q.title)}</span><span class="pill req" style="margin-left:auto">필수</span></div>
+    <ul class="clist">
+      <li><b>수집 목적</b> 설문 응답 확인, 활용 사례 확인을 위한 연락, 후속 콘텐츠 안내</li>
+      <li><b>수집 항목</b> 성함, 직위, 휴대전화 번호, 이메일</li>
+      <li><b>보유 기간</b> 2027년 12월 31일까지 보관 후 파기</li>
+      <li>동의를 거부하실 수 있으며, 거부하실 경우 설문 참여가 어렵습니다.</li>
+    </ul>
+    <div class="opts"><label class="opt${on?" on":""}" data-q="${q.id}" data-v="동의"><input type="checkbox" ${on?"checked":""}><span class="mark c"></span><span class="lbl">위 내용을 확인했으며 개인정보 수집·이용에 동의합니다.</span></label></div>
+    <div class="errmsg" id="errmsg-${q.id}">설문에 참여하시려면 동의가 필요합니다.</div>
+  </div>`;
+}
+let FILES=[]; // {name,type,size,data,thumb}
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+"MB":Math.max(1,Math.round(b/1024))+"KB";
+function q11Extra(){
+  return `<div class="upl ${answers.q11===Q11_NOW?"":"hidden"}" id="q11-now">
+      <label class="drop"><input type="file" id="fileIn" multiple accept="image/*,.pdf,.ppt,.pptx,.hwp,.hwpx,.doc,.docx,.mp4,.mov">
+        <b>＋ 사진·자료 선택</b><small>사진, PPT, 한글, PDF, 짧은 영상 · 최대 ${MAX_FILES}개, 한 파일 ${MAX_ONE/1048576}MB · 합계 ${MAX_TOTAL/1048576}MB<br>사진은 올리기 좋게 자동으로 줄여 집니다.</small></label>
+      <ul class="flist" id="flist"></ul><div class="fmsg" id="fmsg"></div>
+    </div>
+    <div class="later ${answers.q11===Q11_LATER?"":"hidden"}" id="q11-later">
+      <div class="sendbox">편하실 때 아래로 보내 주십시오.${contactsHTML()}</div>
+    </div>`;
+}
+function renderFiles(){
+  const ul=document.getElementById("flist"); if(!ul) return;
+  ul.innerHTML=FILES.map((f,i)=>`<li>${f.thumb?`<img src="${f.thumb}" alt="">`:`<span class="fi">${esc((f.name.split(".").pop()||"").toUpperCase().slice(0,4))}</span>`}
+    <span class="fn">${esc(f.name)}</span><span class="fs">${fmtSize(f.size)}</span><button type="button" class="rm" data-rm="${i}" aria-label="삭제">×</button></li>`).join("");
+}
+function readDataURL(blob){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(blob); }); }
+async function prepFile(f){
+  let blob=f, name=f.name, type=f.type||"application/octet-stream", thumb="";
+  if(/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)){
+    try{
+      const bmp=await createImageBitmap(f,{imageOrientation:"from-image"});
+      const k=Math.min(1,1920/Math.max(bmp.width,bmp.height));
+      const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+      c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+      const out=await new Promise(r=>c.toBlob(r,"image/jpeg",0.85));
+      if(out && out.size<f.size){ blob=out; type="image/jpeg"; name=name.replace(/\.[^.]+$/,"")+".jpg"; }
+      const t=document.createElement("canvas"); const tk=80/Math.max(c.width,c.height); t.width=Math.round(c.width*tk); t.height=Math.round(c.height*tk);
+      t.getContext("2d").drawImage(c,0,0,t.width,t.height); thumb=t.toDataURL("image/jpeg",0.7);
+    }catch(e){}
+  }
+  const url=await readDataURL(blob);
+  return {name,type,size:blob.size,data:url.slice(url.indexOf(",")+1),thumb};
+}
+async function addFiles(list){
+  const msg=document.getElementById("fmsg"); msg.textContent=""; const warn=[];
+  for(const f of list){
+    if(FILES.length>=MAX_FILES){ warn.push(`파일은 ${MAX_FILES}개까지 올릴 수 있습니다.`); break; }
+    msg.textContent="파일을 준비하는 중…";
+    const p=await prepFile(f);
+    const total=FILES.reduce((a,x)=>a+x.size,0)+p.size;
+    if(p.size>MAX_ONE){ warn.push(`${f.name}: 한 파일은 ${MAX_ONE/1048576}MB까지입니다. 큰 파일은 이메일로 보내 주십시오.`); continue; }
+    if(total>MAX_TOTAL){ warn.push(`${f.name}: 합계 ${MAX_TOTAL/1048576}MB를 넘습니다. 나머지는 이메일로 보내 주십시오.`); continue; }
+    FILES.push(p);
+  }
+  msg.textContent=warn.join(" "); renderFiles();
+  if(FILES.length) document.getElementById("box-q11")?.classList.remove("err");
+}
+function renderSection(id){
+  const s=secById(id);
+  app.innerHTML = `<div class="part">${esc(s.title)}${s.note?`<small>${esc(s.note)}</small>`:""}</div>` +
+    s.qs.map(q=>qHTML(q, NUM[q.id])).join("");
+  if(id==="p3a") renderFiles();
+  const p=path(); const i=p.indexOf(id);
+  prevBtn.classList.remove("hidden");
+  nextBtn.textContent = i===p.length-1 ? "제출하기" : "다음";
+  setProgress((i+1)/(p.length+1), `${i+1} / ${p.length}`, s.title);
+}
+function renderDone(testMode,sentFiles){
+  screen="done";
+  app.innerHTML = `<div class="card done">
+    <div style="font-size:40px">✓</div>
+    <div class="big">소중한 의견 감사합니다.</div>
+    <div>응답이 제출되었습니다.</div>
+    <div class="ask"><h3>${sentFiles?"추가 사진·자료가 생기면 보내 주십시오":"사진·자료는 이메일이나 문자로 보내 주십시오"}</h3><div class="in">
+      ${sentFiles?`첨부해 주신 자료 ${sentFiles}개를 잘 받았습니다. 이후에 활용하신 모습이나 자료가 더 생기면 아래 이메일이나 문자로 보내 주십시오.`:`활용 모습이 담긴 사진이나 수업 자료(PPT, 활동지, 게시물 등)가 있으시면 아래 이메일이나 문자로 편하실 때 보내 주십시오. 설문 뒤에 활용하시게 된 경우에도 알려 주시면 큰 도움이 됩니다.`}
+      <div class="sendbox">${contactsHTML()}</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:8px">학생 얼굴이 드러나지 않는 사진을 권장하며, 얼굴이 나온 사진은 학교가 촬영·활용 동의를 받은 경우에만 보내 주십시오.</div>
+    </div></div>
+    ${testMode?`<div class="testnote">테스트 모드: 저장 주소(SCRIPT_URL)가 설정되지 않아 응답이 저장되지 않았습니다.</div>`:""}
+  </div>`;
+  document.getElementById("nav").classList.add("hidden");
+  setProgress(1,"완료","");
+}
+function setProgress(r,count,label){
+  document.getElementById("bar").style.width=Math.round(r*100)+"%";
+  document.getElementById("stepCount").textContent=count||"";
+  document.getElementById("stepLabel").textContent=label||"";
+}
+
+/* ===================================================================
+   입력 처리
+   =================================================================== */
+app.addEventListener("click", e=>{
+  const rm=e.target.closest("[data-rm]");
+  if(rm){ FILES.splice(+rm.dataset.rm,1); renderFiles(); document.getElementById("fmsg").textContent=""; return; }
+  const opt=e.target.closest(".opt"); if(!opt) return;
+  e.preventDefault();
+  const qid=opt.dataset.q; const v=opt.dataset.v;
+  const q=SECTIONS.flatMap(s=>s.qs).find(x=>x.id===qid);
+  if(q.type==="grid"){
+    const g=answers[qid]||{}; g[opt.dataset.row]=+v; answers[qid]=g;
+    opt.parentElement.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===opt));
+    opt.closest(".grow").classList.remove("miss");
+  } else if(q.type==="check"){
+    let arr=answers[qid]||[];
+    const o=q.opts.find(x=>optLabel(x)===v);
+    if(arr.includes(v)) arr=arr.filter(x=>x!==v);
+    else{
+      if(o && o.exclusive) arr=[v];
+      else{ const ex=q.opts.filter(x=>x.exclusive).map(optLabel); arr=arr.filter(x=>!ex.includes(x)); arr.push(v); }
+    }
+    answers[qid]=arr;
+    opt.parentElement.querySelectorAll(".opt").forEach(el=>el.classList.toggle("on",arr.includes(el.dataset.v)));
+  } else if(q.type==="consent"){
+    answers[qid] = answers[qid]==="동의" ? "" : "동의";
+    opt.classList.toggle("on",answers[qid]==="동의");
+  } else {
+    answers[qid]=v;
+    opt.parentElement.querySelectorAll(".opt").forEach(el=>el.classList.toggle("on",el===opt));
+  }
+  const ob=document.getElementById("other-"+qid);
+  if(ob){ const on = q.type==="check" ? (answers[qid]||[]).includes("기타") : answers[qid]==="기타"; ob.classList.toggle("hidden",!on); if(on && e.isTrusted) ob.querySelector("input").focus(); }
+  document.getElementById("box-"+qid)?.classList.remove("err");
+  if(qid==="q11"){
+    document.getElementById("q11-now").classList.toggle("hidden",answers.q11!==Q11_NOW);
+    document.getElementById("q11-later").classList.toggle("hidden",answers.q11!==Q11_LATER);
+  }
+  if(qid==="q13"){ // 조건부 문항 다시 그리기
+    const y=window.scrollY; renderSection("p3b"); window.scrollTo(0,y);
+  }
+  save();
+});
+app.addEventListener("change", e=>{
+  if(e.target.id==="fileIn"){ const l=[...e.target.files]; e.target.value=""; if(l.length) addFiles(l); }
+});
+app.addEventListener("input", e=>{
+  const t=e.target;
+  if(t.dataset.text==="phone"){
+    const d=t.value.replace(/\D/g,"").slice(0,11);
+    t.value = d.length<4?d : d.length<8?`${d.slice(0,3)}-${d.slice(3)}` : d.length<11?`${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}` : `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;
+  }
+  if(t.dataset.text){ answers[t.dataset.text]=t.value; document.getElementById("box-"+t.dataset.text)?.classList.remove("err"); }
+  if(t.dataset.other){ others[t.dataset.other]=t.value; }
+  save();
+});
+
+function isAnswered(q){
+  const v=answers[q.id];
+  if(q.type==="text"||q.type==="textarea") return !!(v&&v.trim());
+  if(q.type==="check") return Array.isArray(v)&&v.length>0;
+  if(q.type==="grid") return q.rows.every((_,i)=>v&&v[i]);
+  return !!v;
+}
+function validate(id){
+  const s=secById(id); let first=null;
+  s.qs.forEach(q=>{
+    if(q.showIf && !q.showIf(answers)) return;
+    const box=document.getElementById("box-"+q.id);
+    let ok = !q.req || isAnswered(q);
+    const em=document.getElementById("errmsg-"+q.id);
+    if(q.check){ em.textContent="이 문항에 답해 주십시오."; if(ok && answers[q.id]){ const m=q.check(answers[q.id]); if(m){ ok=false; em.textContent=m; } } }
+    if(q.id==="q11"){
+      em.textContent="이 문항에 답해 주십시오.";
+      if(ok && answers.q11===Q11_NOW && !FILES.length){ ok=false; em.textContent="첨부할 파일을 골라 주십시오. 나중에 보내실 경우 두 번째 보기를 골라 주십시오."; }
+    }
+    if(q.type==="grid" && q.req){
+      box.querySelectorAll(".grow").forEach(r=>r.classList.toggle("miss", !(answers[q.id]||{})[r.dataset.row]));
+    }
+    box.classList.toggle("err",!ok);
+    if(!ok && !first) first=box;
+  });
+  if(first){ first.scrollIntoView({behavior:"smooth",block:"start"}); return false; }
+  return true;
+}
+
+/* ===================================================================
+   이동·제출
+   =================================================================== */
+function go(id,push=true){
+  if(push && screen!==id) history.push(screen);
+  screen=id; save();
+  if(id==="intro") renderIntro(); else renderSection(id);
+  window.scrollTo({top:0});
+}
+nextBtn.onclick=async ()=>{
+  if(screen==="intro"){ go("p1"); return; }
+  if(!validate(screen)) return;
+  const n=nextOf(screen);
+  if(n==="submit") await submit(); else go(n);
+};
+prevBtn.onclick=()=>{ const p=history.pop()||"intro"; go(p,false); };
+
+const COLUMNS = (()=>{
+  const cols=["응답ID","버전"];
+  SECTIONS.forEach(s=>s.qs.forEach(q=>{
+    const n="Q"+NUM[q.id];
+    if(q.type==="grid") q.rows.forEach(r=>cols.push(`${n}_${r}`));
+    else cols.push(colName(q));
+    if(q.id==="q11") cols.push("첨부파일");
+  }));
+  return cols;
+})();
+
+function buildRow(){
+  const visible=new Set(path());
+  const row={"버전":CONFIG.VERSION};
+  SECTIONS.forEach(s=>s.qs.forEach(q=>{
+    const n="Q"+NUM[q.id];
+    const shown = visible.has(s.id) && (!q.showIf || q.showIf(answers));
+    if(q.type==="grid"){ q.rows.forEach((r,i)=>row[`${n}_${r}`]= shown ? ((answers[q.id]||{})[i]||"") : ""); return; }
+    let v = shown ? answers[q.id] : "";
+    if(Array.isArray(v)) v=v.map(x=>x==="기타"&&others[q.id]?`기타: ${others[q.id]}`:x).join(" | ");
+    else if(v==="기타" && others[q.id]) v=`기타: ${others[q.id]}`;
+    row[colName(q)]=v||"";
+    if(q.id==="q11") row["첨부파일"]="";
+  }));
+  return row;
+}
+
+let FOLDER="";
+async function post(obj){
+  const r=await fetch(CONFIG.SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||"save failed"); return j;
+}
+async function submit(){
+  const sendFiles = path().includes("p3a") && answers.q11===Q11_NOW ? FILES : [];
+  nextBtn.disabled=true; nextBtn.textContent="제출 중…";
+  if(!RESP_ID) RESP_ID=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  if(!FOLDER){
+    const d=new Date(), z=n=>String(n).padStart(2,"0");
+    FOLDER=`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}_${(answers.q1||"학교").replace(/[\\/:*?"<>|]/g,"").slice(0,30)}_${(answers.name||"").replace(/[\\/:*?"<>|]/g,"").slice(0,10)}_${RESP_ID.slice(-4)}`;
+  }
+  const row=buildRow(); row["응답ID"]=RESP_ID;
+  if(!CONFIG.SCRIPT_URL){
+    console.log("[테스트 모드] 제출 데이터", JSON.stringify({id:RESP_ID,folder:FOLDER,files:sendFiles.map(f=>({name:f.name,bytes:f.data.length})),row}));
+    clearStore(); renderDone(true,sendFiles.length); return;
+  }
+  try{
+    for(let i=0;i<sendFiles.length;i++){
+      const f=sendFiles[i];
+      nextBtn.textContent=`자료 올리는 중 (${i+1}/${sendFiles.length})… 창을 닫지 마십시오`;
+      await post({action:"file",id:RESP_ID,folder:FOLDER,index:i+1,name:f.name,type:f.type,data:f.data});
+    }
+    nextBtn.textContent="응답 저장 중…";
+    await post({action:"row",id:RESP_ID,columns:COLUMNS,row,folder:sendFiles.length?FOLDER:"",fileCount:sendFiles.length});
+    clearStore(); renderDone(false,sendFiles.length);
+  }catch(err){
+    nextBtn.disabled=false; nextBtn.textContent="다시 제출하기";
+    alert("제출 중 문제가 생겼습니다. 인터넷 연결을 확인하신 뒤 '다시 제출하기'를 눌러 주십시오. 이미 올라간 파일은 다시 올라가지 않습니다.");
+  }
+}
+
+window.addEventListener("beforeunload", e=>{
+  if(screen!=="intro" && screen!=="done" && Object.keys(answers).length){ e.preventDefault(); e.returnValue=""; }
+});
+
+renderIntro();
+</script>
+</body>
+</html>

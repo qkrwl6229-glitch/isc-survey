@@ -222,17 +222,17 @@ const HIGH = ["매우 있다","있다","보통이다"];
 const SECTIONS = [
   {id:"p1", title:"PART 1. 응답자 기본사항", qs:[
     {id:"agree", type:"consent", req:true, title:"개인정보 수집·이용 동의"},
-    {id:"q1", type:"text", req:true, title:"소속 학교(기관)명을 적어 주십시오.", placeholder:"예) ○○공업고등학교"},
-    {id:"q2", type:"radio", req:true, two:true, title:"소속 학교(기관)의 유형은 무엇입니까?",
-      opts:["중학교","특성화고등학교","마이스터고등학교","일반고등학교",{label:"기타",other:true}]},
-    {id:"q3", type:"check", req:true, two:true, title:"담당 학과나 교과를 모두 골라 주십시오.",
-      opts:["금형과","금속가공과(금속과)","기계 계열 학과","기술·가정","진로진학상담",{label:"기타",other:true}]},
     {id:"name", type:"text", req:true, title:"성함을 적어 주십시오.", placeholder:"예) 홍길동"},
     {id:"pos", type:"text", req:true, title:"직위(담당 업무)를 적어 주십시오.", placeholder:"예) 교사, 학과장, 진로전담교사, 교무부장"},
     {id:"phone", type:"text", input:"tel", req:true, title:"휴대전화 번호를 적어 주십시오.", placeholder:"010-0000-0000",
       check:v=>v.replace(/\D/g,"").length>=9?"":"전화번호를 정확히 적어 주십시오."},
     {id:"email", type:"text", input:"email", req:true, title:"이메일 주소를 적어 주십시오.", placeholder:"예) teacher@school.kr",
       check:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())?"":"이메일 주소를 정확히 적어 주십시오."},
+    {id:"q1", type:"text", req:true, title:"소속 학교(기관)명을 적어 주십시오.", placeholder:"예) ○○공업고등학교"},
+    {id:"q2", type:"radio", req:true, two:true, title:"소속 학교(기관)의 유형은 무엇입니까?",
+      opts:["중학교","특성화고등학교","마이스터고등학교","일반고등학교",{label:"기타",other:true}]},
+    {id:"q3", type:"check", req:true, two:true, title:"담당 학과나 교과를 모두 골라 주십시오.",
+      opts:["금형과","금속가공과(금속과)","기계 계열 학과","기술·가정","진로진학상담",{label:"기타",other:true}]},
   ]},
   {id:"p2", title:"PART 2. 콘텐츠 평가", qs:[
     {id:"q4", type:"grid", req:true, title:"각 콘텐츠를 선생님의 교육활동(수업, 진로상담, 학과 홍보 등)에 활용하기에 얼마나 적합하다고 보십니까?",

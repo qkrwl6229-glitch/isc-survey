@@ -474,7 +474,7 @@ function renderSection(id){
   nextBtn.textContent = i===p.length-1 ? "제출하기" : "다음";
   setProgress((i+1)/(p.length+1), `${i+1} / ${p.length}`, s.title);
 }
-function renderDone(testMode,sentFiles){
+function renderDone(testMode,sentFiles,failedFiles){
   screen="done";
   app.innerHTML = `<div class="card done">
     <div style="font-size:40px">✓</div>
@@ -485,6 +485,7 @@ function renderDone(testMode,sentFiles){
       <div class="sendbox">${contactsHTML()}</div>
       <div style="font-size:13px;color:var(--muted);margin-top:8px">학생 얼굴이 드러나지 않는 사진을 권장하며, 얼굴이 나온 사진은 학교가 촬영·활용 동의를 받은 경우에만 보내 주십시오.</div>
     </div></div>
+    ${failedFiles?`<div class="testnote">자료 ${failedFiles}개는 올리지 못했습니다. 응답은 정상 저장되었으니, 해당 자료만 위 이메일이나 문자로 보내 주십시오.</div>`:""}
     ${testMode?`<div class="testnote">테스트 모드: 저장 주소(SCRIPT_URL)가 설정되지 않아 응답이 저장되지 않았습니다.</div>`:""}
   </div>`;
   document.getElementById("nav").classList.add("hidden");
@@ -605,7 +606,7 @@ const COLUMNS = (()=>{
     const n="Q"+NUM[q.id];
     if(q.type==="grid") q.rows.forEach(r=>cols.push(`${n}_${r}`));
     else cols.push(colName(q));
-    if(q.id==="q11") cols.push("첨부파일");
+    if(q.id==="q11") cols.push("첨부파일","첨부 오류");
   }));
   return cols;
 })();
@@ -621,7 +622,7 @@ function buildRow(){
     if(Array.isArray(v)) v=v.map(x=>x==="기타"&&others[q.id]?`기타: ${others[q.id]}`:x).join(" | ");
     else if(v==="기타" && others[q.id]) v=`기타: ${others[q.id]}`;
     row[colName(q)]=v||"";
-    if(q.id==="q11") row["첨부파일"]="";
+    if(q.id==="q11"){ row["첨부파일"]=""; row["첨부 오류"]=""; }
   }));
   return row;
 }
@@ -645,14 +646,22 @@ async function submit(){
     clearStore(); renderDone(true,sendFiles.length); return;
   }
   try{
+    // 첨부가 실패해도 응답 자체는 저장되도록, 파일 오류는 기록만 하고 넘어간다
+    const failed=[]; let okCount=0;
     for(let i=0;i<sendFiles.length;i++){
       const f=sendFiles[i];
       nextBtn.textContent=`자료 올리는 중 (${i+1}/${sendFiles.length})… 창을 닫지 마십시오`;
-      await post({action:"file",id:RESP_ID,folder:FOLDER,index:i+1,name:f.name,type:f.type,data:f.data});
+      const body={action:"file",id:RESP_ID,folder:FOLDER,index:i+1,name:f.name,type:f.type,data:f.data};
+      try{ await post(body); okCount++; }
+      catch(e1){
+        try{ await post(body); okCount++; }
+        catch(e2){ console.error("첨부 실패", f.name, e2); failed.push(`${f.name}: ${String(e2.message||e2).slice(0,120)}`); }
+      }
     }
+    if(failed.length) row["첨부 오류"]=`${failed.length}개 실패 · `+failed.join(" / ");
     nextBtn.textContent="응답 저장 중…";
-    await post({action:"row",id:RESP_ID,columns:COLUMNS,row,folder:sendFiles.length?FOLDER:"",fileCount:sendFiles.length});
-    clearStore(); renderDone(false,sendFiles.length);
+    await post({action:"row",id:RESP_ID,columns:COLUMNS,row,folder:okCount?FOLDER:"",fileCount:okCount});
+    clearStore(); renderDone(false,okCount,failed.length);
   }catch(err){
     nextBtn.disabled=false; nextBtn.textContent="다시 제출하기";
     alert("제출 중 문제가 생겼습니다. 인터넷 연결을 확인하신 뒤 '다시 제출하기'를 눌러 주십시오. 이미 올라간 파일은 다시 올라가지 않습니다.");
